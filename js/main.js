@@ -1,5 +1,6 @@
 // main.js: entry point of the app.
 import { getSettings, saveSettings } from "./storage.js";
+import { initSearchView } from "./views/searchView.js";   // NEW
 
 const root = document.documentElement;       // the <html> element
 const themeToggle = document.querySelector("#theme-toggle");
@@ -32,4 +33,5 @@ themeToggle.addEventListener("click", () => {
 });
 
 applyTheme(getInitialTheme());
+initSearchView();                            // NEW
 console.log("Personal Reading Tracker: main.js loaded");
