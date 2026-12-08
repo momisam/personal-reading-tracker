@@ -6,7 +6,7 @@ const COVER_URL = "https://covers.openlibrary.org/b/id";
 const PAGE_SIZE = 12;   // how many books we ask for per request
 
 // Only ask for the fields we need. This makes responses smaller and faster.
-const FIELDS = "key,title,author_name,first_publish_year,cover_i,isbn";
+const FIELDS = "key,title,author_name,first_publish_year,cover_i,isbn,subject,number_of_pages_median";
 
 // Build a cover image address. size can be "S", "M" or "L".
 // Returns null when the book has no cover, so the page can show a fallback.
@@ -23,7 +23,9 @@ function normalizeBook(doc) {
     year: doc.first_publish_year || null,
     coverId: doc.cover_i || null,
     coverUrl: getCoverUrl(doc.cover_i, "M"),
-    isbns: Array.isArray(doc.isbn) ? doc.isbn.slice(0, 5) : [],  // keep a few for Phase 5
+    isbns: Array.isArray(doc.isbn) ? doc.isbn.slice(0, 5) : [],
+    subjects: Array.isArray(doc.subject) ? doc.subject.slice(0, 8) : [],
+    pages: Number(doc.number_of_pages_median) > 0 ? Number(doc.number_of_pages_median) : null,  // keep a few for Phase 5
   };
 }
 
@@ -63,4 +65,22 @@ export async function searchBooks(query, page = 1) {
     page,
     hasMore: page * PAGE_SIZE < total,   // are there more pages after this one?
   };
+}
+
+// Load ONE book by its work id (e.g. "OL66554W"). Returns a book object or null.
+export async function getBookByWorkId(workId) {
+  const params = new URLSearchParams({
+    q: `key:/works/${workId}`,
+    limit: "1",
+    fields: FIELDS,
+  });
+
+  const response = await fetch(`${SEARCH_URL}?${params}`);
+  if (!response.ok) {
+    throw new Error(`Open Library returned an error (status ${response.status}).`);
+  }
+
+  const data = await response.json();
+  const doc = Array.isArray(data.docs) ? data.docs[0] : null;
+  return doc ? normalizeBook(doc) : null;
 }
