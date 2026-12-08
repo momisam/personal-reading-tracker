@@ -3,10 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search books, organize reading shelves, and track your reading progress.">
   <title>Personal Reading Tracker</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <h1>Personal Reading Tracker</h1>
-  <p>Setup works!</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#/search">
+      <span aria-hidden="true">📚</span> Personal Reading Tracker
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#/search" data-route="search"><span aria-hidden="true">🔍</span> Search</a></li>
+        <li><a href="#/shelves" data-route="shelves"><span aria-hidden="true">📖</span> Shelves</a></li>
+        <li><a href="#/stats" data-route="stats"><span aria-hidden="true">📊</span> Stats</a></li>
+      </ul>
+    </nav>
+
+    <button id="theme-toggle" class="btn" type="button" aria-label="Switch to dark mode">
+      <span aria-hidden="true">🌙</span>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- SEARCH VIEW -->
+    <section id="view-search" class="view" aria-labelledby="search-heading">
+      <h1 id="search-heading">Find your next book</h1>
+
+      <form id="search-form" role="search">
+        <label for="search-input">Search by title, author, or keyword</label>
+        <input id="search-input" name="q" type="search" placeholder="e.g. Pride and Prejudice" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+
+      <p id="search-status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="search-results" class="book-grid" aria-live="polite"></div>
+
+      <button id="load-more" class="btn" type="button" hidden>Load more</button>
+    </section>
+
+    <!-- BOOK DETAIL VIEW -->
+    <section id="view-detail" class="view" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Book details</h2>
+      <div id="detail-content">
+        <p>Select a book to see its details.</p>
+      </div>
+    </section>
+
+    <!-- SHELVES VIEW -->
+    <section id="view-shelves" class="view" aria-labelledby="shelves-heading">
+      <h2 id="shelves-heading">My shelves</h2>
+
+      <div class="shelf-tabs" role="group" aria-label="Filter by shelf">
+        <button type="button" class="shelf-tab" data-shelf="all">All <span id="count-all">0</span></button>
+        <button type="button" class="shelf-tab" data-shelf="want">Want to Read <span id="count-want">0</span></button>
+        <button type="button" class="shelf-tab" data-shelf="reading">Reading <span id="count-reading">0</span></button>
+        <button type="button" class="shelf-tab" data-shelf="finished">Finished <span id="count-finished">0</span></button>
+      </div>
+
+      <div class="shelf-controls">
+        <div>
+          <label for="shelf-search">Search my books</label>
+          <input id="shelf-search" type="search" placeholder="Title or author">
+        </div>
+        <div>
+          <label for="shelf-sort">Sort by</label>
+          <select id="shelf-sort">
+            <option value="recent">Recently added</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="author">Author</option>
+            <option value="rating">My rating</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="shelf-list" class="book-grid" aria-live="polite">
+        <p>Your shelf is empty. Search for a book to get started.</p>
+      </div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section id="view-stats" class="view" aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Reading statistics</h2>
+
+      <ul class="stat-cards">
+        <li class="stat-card"><span class="stat-label">Total books</span> <strong id="stat-total">0</strong></li>
+        <li class="stat-card"><span class="stat-label">Want to Read</span> <strong id="stat-want">0</strong></li>
+        <li class="stat-card"><span class="stat-label">Reading</span> <strong id="stat-reading">0</strong></li>
+        <li class="stat-card"><span class="stat-label">Finished</span> <strong id="stat-finished">0</strong></li>
+        <li class="stat-card"><span class="stat-label">Finished this year</span> <strong id="stat-year">0</strong></li>
+        <li class="stat-card"><span class="stat-label">Average rating</span> <strong id="stat-rating">–</strong></li>
+      </ul>
+
+      <div id="stat-bars" class="stat-bars" aria-label="Books per shelf"></div>
+
+      <h3>Backup</h3>
+      <p>Your library is saved in this browser only. Export a copy to keep it safe or move it to another device.</p>
+      <div class="backup-controls">
+        <button id="export-btn" class="btn" type="button">Export library (JSON)</button>
+        <label for="import-input" class="btn">Import library</label>
+        <input id="import-input" type="file" accept="application/json,.json">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notifications appear here -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <p>Personal Reading Tracker · WDD 330 · Book data from Open Library and Google Books</p>
+  </footer>
 </body>
 </html>
