@@ -51,3 +51,30 @@ export function saveSettings(changes) {
   writeJSON(KEYS.settings, updated);
   return updated;
 }
+
+
+// ---------- Library ----------
+
+const VALID_SHELVES = ["want", "reading", "finished"];
+
+// A saved book must have an id, a title, and a valid shelf.
+function isValidBook(book) {
+  return (
+    book &&
+    typeof book === "object" &&
+    typeof book.id === "string" && book.id !== "" &&
+    typeof book.title === "string" &&
+    VALID_SHELVES.includes(book.shelf)
+  );
+}
+
+// Returns an array of saved books. Corrupted entries are dropped, not fatal.
+export function getLibrary() {
+  const saved = readJSON(KEYS.library, []);
+  return Array.isArray(saved) ? saved.filter(isValidBook) : [];
+}
+
+// Returns true if saving worked, false if the browser refused (e.g. storage full).
+export function saveLibrary(books) {
+  return writeJSON(KEYS.library, books);
+}
