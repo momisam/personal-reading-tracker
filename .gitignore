@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files and secrets
+.env
+.env.*
+
+# Dependencies (only if you ever use npm)
+node_modules/
+
+# Editor settings
+.vscode/
+
+# Logs
+*.log
